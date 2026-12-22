@@ -6,19 +6,15 @@ Repo này chỉ chứa trang tải và các bản phát hành (mục Releases), 
 
 ## Phát hành bản mới (cho người bảo trì)
 
-1. Đóng gói từ repo mã nguồn: Windows `scripts\build_exe.ps1` → `dist\ChuGacTram-Setup.exe` (bộ cài);
-   Mac `bash scripts/build_mac.sh` → `dist/ChuGacTram-mac-apple.zip` (chip Apple) và
-   `dist/ChuGacTram-mac-intel.zip` (Intel).
-2. Tạo Release mới ở repo này, tag `vX.Y.Z`, đính kèm đúng tên file `ChuGacTram-Setup.exe`,
-   `ChuGacTram-mac-apple.zip` và `ChuGacTram-mac-intel.zip`, ghi chú dạng danh sách `- ...`:
+1. Đóng gói từ repo mã nguồn `vhkhuyen/chu-gac-tram`: Windows `scripts/build_windows.ps1` (máy Windows),
+   Mac `scripts/build_mac.sh`, Linux `scripts/build_linux.sh`, Android `flutter build apk --release`.
+2. Tạo Release ở repo này, tag `vX.Y.Z`, đính kèm đúng 5 tên file: `ChuGacTram-Setup.exe`,
+   `ChuGacTram-mac-apple.zip`, `ChuGacTram-mac-intel.zip`, `ChuGacTram-linux-amd64.deb`, `ChuGacTram-android.apk`.
 
    ```
-   gh release create vX.Y.Z ChuGacTram-Setup.exe --repo VHKhuyen/chu-gac-tram-download --title "Chú Gác Trạm X.Y.Z" --notes-file ghi-chu.md
-   gh release upload vX.Y.Z ChuGacTram-mac-apple.zip ChuGacTram-mac-intel.zip --repo VHKhuyen/chu-gac-tram-download
+   gh release create vX.Y.Z <các file> --repo vhkhuyen/chu-gac-tram-download --title "Chú Gác Trạm X.Y.Z" --notes-file ghi-chu.md
    ```
 
 Nút tải trên trang luôn trỏ tới bản mới nhất (`releases/latest/download/...`), không cần sửa trang.
 
-> 09/12/2026: app đổi tên Khuyến Lab → Chú Gác Trạm; bản 1.0.0 thay toàn bộ file bằng `ChuGacTram-*`.
-> Bộ cài Windows build trên GitHub Actions: repo mã nguồn, workflow `build-windows.yml` (đẩy tag
-> `win-…`), tải ở mục Artifacts của lần chạy.
+Ảnh trong `anh/` chụp từ chế độ dữ liệu mẫu của app (`--dart-define=DEMO=true`), có bản sáng và tối (`-toi`).

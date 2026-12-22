@@ -43,6 +43,9 @@
   tr:last-child td { border-bottom: none; }
   figure { margin: 14px 0 4px; }
   figure img { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; }
+  li a { color: var(--accent); }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 4px; }
+  .phones img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }
   figure.small img { max-width: 320px; margin: 0 auto; }
   figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; text-align: center; }
   code { background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
@@ -58,11 +61,15 @@
 
   <nav>
     <a href="#cai-dat">Cài đặt</a>
-    <a href="#kiem-tra">Kiểm tra mạch</a>
-    <a href="#nap-rlg">Nạp Rainlogger</a>
-    <a href="#nap-dtlg">Nạp Datalogger</a>
+    <a href="#tram">Trạm</a>
+    <a href="#data">Data</a>
+    <a href="#cong">Cổng</a>
+    <a href="#mqtt">MQTT</a>
+    <a href="#mach">Nối mạch</a>
     <a href="#terminal">Terminal</a>
-    <a href="#mqtt">MQTT client</a>
+    <a href="#kiem-tra">Kiểm tra mạch</a>
+    <a href="#nap-dtlg">Nạp Datalogger</a>
+    <a href="#nap-rlg">Nạp Rainlogger</a>
     <a href="#loi">Lỗi thường gặp</a>
   </nav>
 
@@ -85,69 +92,110 @@
       <li>Cần Linux 64-bit (x86_64).</li>
       <li><b>Ubuntu 22.04 trở lên, Debian 12</b> (và Linux Mint, Pop!_OS…): tải <code>ChuGacTram-linux-amd64.deb</code>, bấm đúp để cài, hoặc chạy <code>sudo apt install ./ChuGacTram-linux-amd64.deb</code>. Mở Chú Gác Trạm trong menu ứng dụng. Gỡ: <code>sudo apt remove chu-gac-tram</code>.</li>
       <li>Cài bằng <code>.deb</code> thì cắm dây USB–UART (CH340, CP210x, FTDI, PL2303) là dùng được ngay. Dây loại khác: chạy một lần <code>sudo usermod -aG dialout $USER</code>, rồi đăng xuất và đăng nhập lại.</li>
-      <li>Linux chưa nạp được Rainlogger (như Mac).</li>
+    </ol>
+    <h3>Android</h3>
+    <ol>
+      <li>Mở <a href="./">trang tải</a> trên điện thoại (Android 6.0 trở lên), tải <code>ChuGacTram-android.apk</code>.</li>
+      <li>Mở file vừa tải, cho phép cài từ nguồn này khi điện thoại hỏi.</li>
     </ol>
     <h3>Đăng nhập</h3>
-    <p>Dùng tài khoản <b>dlgbox</b>.</p>
+    <p>Dùng tài khoản <b>dlgbox</b> do WeatherPlus cấp. Tài khoản chỉ xem không gửi được lệnh xuống trạm.</p>
     <figure class="small"><picture><source media="(prefers-color-scheme: dark)" srcset="anh/dang-nhap-toi.png"><img src="anh/dang-nhap.png" alt="Màn hình đăng nhập"></picture></figure>
   </section>
 
-  <section id="kiem-tra">
-    <h2>Kiểm tra mạch</h2>
+  <section id="tram">
+    <h2>Trạm</h2>
     <ol>
-      <li>Cấp nguồn cho mạch, cắm dây USB–UART vào cổng debug.</li>
-      <li>Mục <b>Kiểm tra mạch</b> → bấm <b>Kiểm tra</b>.</li>
-      <li>Chờ app đọc log rồi làm theo <b>việc cần làm</b>.</li>
+      <li>Tìm theo ID, tên trạm hoặc khu vực; lọc <b>Cần xem</b>, <b>Vượt ngưỡng</b>, <b>Ngừng lâu</b>.</li>
+      <li>Hai nút ở góc phải đổi giữa <b>danh sách</b> và <b>bản đồ</b>.</li>
+      <li>Bấm <b>Data</b>, <b>Cổng</b> hoặc <b>Thông tin khác</b> để mở trạm. Trên điện thoại vuốt từ trái sang để quay lại.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/kiem-tra-loi-toi.png"><img src="anh/kiem-tra-loi.png" alt="Kết quả kiểm tra: mạch chưa nhận thẻ SIM"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/tram-toi.png"><img src="anh/tram.png" alt="Danh sách trạm (dữ liệu mẫu)"></picture></figure>
+    <div class="phones"><img src="anh/dt-tram.png" alt="Danh sách trạm trên điện thoại"><img src="anh/dt-data.png" alt="Data trên điện thoại"><img src="anh/dt-mqtt.png" alt="MQTT trên điện thoại"></div>
+    <p class="muted">Trên điện thoại, các mục nằm ở thanh dưới. Ảnh trong trang dùng dữ liệu mẫu.</p>
   </section>
 
-  <section id="nap-rlg">
-    <h2>Nạp Rainlogger <span class="muted">(chỉ Windows)</span></h2>
+  <section id="data">
+    <h2>Data</h2>
     <ol>
-      <li>Mục <b>Nạp firmware</b> → <b>Rainlogger</b>, chọn loại module đúng chữ in trên module.</li>
-      <li>Chọn <b>Mạch mới</b> hoặc <b>Cập nhật</b>, bấm <b>Nạp</b>.</li>
-      <li>Đưa module vào chế độ nạp:
-        <ul>
-          <li><b>A7677S:</b> giữ PWRKEY1 cho module tắt → giữ BOOT1 → bấm PWRKEY1 → thả BOOT1.</li>
-          <li><b>A7672S:</b> giữ BOOT1 + RESET tới khi LED3 sáng.</li>
-        </ul>
-      </li>
-      <li>Chờ app báo <b>✓</b>. Báo <b>✗</b> thì làm lại.</li>
+      <li>Chọn <b>Ngày</b>, <b>7 ngày</b> hoặc <b>30 ngày</b>.</li>
+      <li>Chọn cổng cần xem ở ô chọn cổng; bảng và biểu đồ đổi theo.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/nap-che-do-nap-toi.png"><img src="anh/nap-che-do-nap.png" alt="App hướng dẫn đưa module vào chế độ nạp"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/data-toi.png"><img src="anh/data.png" alt="Bảng và biểu đồ số liệu trong ngày"></picture></figure>
   </section>
 
-  <section id="nap-dtlg">
-    <h2>Nạp Datalogger</h2>
+  <section id="cong">
+    <h2>Cổng <span class="muted">(Datalogger)</span></h2>
     <ol>
-      <li>Mục <b>Nạp firmware</b> → <b>Datalogger</b>, chọn <b>WiFi</b> hoặc <b>4G</b>.</li>
-      <li>Chọn <b>Mạch mới</b> hoặc <b>Cập nhật</b>.</li>
-      <li>Cắm dây RS232–USB vào cổng cấu hình.</li>
-      <li>Trên mạch: <b>giữ BOOT, bấm RESET, nhả BOOT</b>. Bấm <b>Nạp</b>.</li>
-      <li>Nạp xong: bấm <b>RESET</b>, chờ app báo kết quả.</li>
+      <li>Sửa tên cổng, đơn vị, ngưỡng cảnh báo, giới hạn.</li>
+      <li>Bấm <b>Lưu Cổng</b>. Bấm <b>Hoàn tác</b> để bỏ thay đổi.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/nap-datalogger-toi.png"><img src="anh/nap-datalogger.png" alt="Trang nạp firmware Datalogger"></picture></figure>
+    <p>Cần tài khoản có quyền. Nâng firmware từ xa nằm ở <b>Thông tin khác</b>.</p>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/cong-toi.png"><img src="anh/cong.png" alt="Cấu hình các cổng đo"></picture></figure>
+  </section>
+
+  <section id="mqtt">
+    <h2>MQTT</h2>
+    <ol>
+      <li>Mục <b>MQTT</b> → bấm <b>Kết nối</b>.</li>
+      <li>Chọn ID mạch để xem bản tin mạch gửi lên.</li>
+      <li>Tab <b>Lệnh</b>: gửi lệnh và xem phản hồi. Tab <b>Firmware</b>: nâng firmware từ xa.</li>
+    </ol>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/mqtt-toi.png"><img src="anh/mqtt.png" alt="Bản tin MQTT của một mạch"></picture></figure>
+  </section>
+
+  <section id="mach">
+    <h2>Nối mạch <span class="muted">(máy tính, Android)</span></h2>
+    <ol>
+      <li>Cấp nguồn cho mạch rồi cắm dây: <b>Rainlogger</b> dùng dây USB–UART vào cổng debug, <b>Datalogger</b> dùng dây RS232–USB vào cổng cấu hình. Điện thoại Android cần thêm cáp OTG.</li>
+      <li>Mục <b>Mạch</b>, chọn <b>Rainlogger</b> hoặc <b>Datalogger</b> cho đúng mạch đang cắm.</li>
+      <li>Bấm <b>Kết nối</b>. Android hỏi quyền USB thì cho phép.</li>
+    </ol>
   </section>
 
   <section id="terminal">
     <h2>Terminal</h2>
     <ol>
-      <li>Cắm dây USB–UART, mục <b>Terminal</b>: log hiện kèm giờ.</li>
-      <li>Gõ lệnh ở ô dưới, hoặc bấm nút ở cột <b>Lệnh nhanh</b>.</li>
+      <li>Log của mạch hiện kèm giờ.</li>
+      <li>Gõ lệnh ở ô dưới, hoặc bấm ở cột <b>Lệnh nhanh</b>. Trên máy tính, kéo khe giữa để đổi bề rộng cột.</li>
     </ol>
-    <p>Log tự lưu trong <code>ChuGacTram\logs</code> (bản Khuyến Lab cũ: <code>KhuyenLab\logs</code>) ở thư mục người dùng.</p>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/terminal-toi.png"><img src="anh/terminal.png" alt="Trang Terminal"></picture></figure>
+    <p>Máy tính tự lưu log trong <code>ChuGacTram/logs</code> ở thư mục người dùng.</p>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/terminal-toi.png"><img src="anh/terminal.png" alt="Trang Terminal và cột Lệnh nhanh"></picture></figure>
   </section>
 
-  <section id="mqtt">
-    <h2>MQTT client</h2>
+  <section id="kiem-tra">
+    <h2>Kiểm tra mạch</h2>
     <ol>
-      <li>Mục <b>MQTT client</b> → bấm <b>Kết nối</b>.</li>
-      <li>Chọn ID mạch ở cột trái để xem số liệu mạch gửi lên.</li>
-      <li>Tab <b>Lệnh và phản hồi</b>: gửi lệnh tới mạch ở trạm, trả lời sau khoảng 20 giây.</li>
+      <li>Kết nối mạch, mở <b>Mạch → Kiểm tra mạch</b>, bấm <b>Kiểm tra</b>.</li>
+      <li>Chờ app đọc log. Có lỗi thì app chỉ ra bước hỏng và việc cần làm.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/mqtt-toi.png"><img src="anh/mqtt.png" alt="Trang MQTT client"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/kiem-tra-toi.png"><img src="anh/kiem-tra.png" alt="Kết quả kiểm tra: mạch hoạt động tốt"></picture></figure>
+  </section>
+
+  <section id="nap-dtlg">
+    <h2>Nạp Datalogger <span class="muted">(máy tính, Android)</span></h2>
+    <ol>
+      <li>Mở <b>Mạch → Nạp firmware</b>, chọn <b>Datalogger</b>, rồi <b>Mạch mới</b> hoặc <b>Cập nhật</b>.</li>
+      <li>Chọn file <code>firmware_xxxxx.hex</code>, hoặc gõ số bản rồi bấm <b>Tải</b>. App tự nhận bản WiFi hay 4G theo file. <b>Mạch mới</b> cần thêm file bootloader.</li>
+      <li>Trên mạch: <b>giữ BOOT, bấm RESET, nhả BOOT</b>. Bấm <b>Nạp</b>. Đang nạp đừng rút dây.</li>
+      <li>Nạp xong: bấm <b>RESET</b> một lần, không giữ BOOT, chờ app báo kết quả.</li>
+    </ol>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/nap-datalogger-toi.png"><img src="anh/nap-datalogger.png" alt="Trang nạp firmware Datalogger"></picture></figure>
+  </section>
+
+  <section id="nap-rlg">
+    <h2>Nạp Rainlogger <span class="muted">(chỉ Windows)</span></h2>
+    <ol>
+      <li>Mở <b>Mạch → Nạp firmware</b>, chọn <b>Rainlogger</b> và loại mạch đúng chữ in trên module.</li>
+      <li>Chọn <b>Mạch mới</b> hoặc <b>Cập nhật</b>; tải bản từ máy chủ hoặc chọn file gói <code>.zip</code>. Bấm <b>Nạp</b>.</li>
+      <li>Đưa module vào chế độ nạp:
+        <ul>
+          <li><b>A7677S:</b> giữ PWRKEY1 khoảng 3 giây cho module tắt → giữ BOOT1 → bấm PWRKEY1 khoảng 1 giây → giữ BOOT1 tới khi app báo «Đang nạp» rồi mới thả.</li>
+          <li><b>A7672S:</b> giữ BOOT1 + RESET tới khi LED3 sáng; app nhận cổng thì thả ra.</li>
+        </ul>
+      </li>
+      <li>Chờ app báo kết quả. Chưa xong thì làm lại.</li>
+    </ol>
   </section>
 
   <section id="loi">
@@ -157,6 +205,9 @@
       <tr><td>Không thấy cổng</td><td>Cài driver CH340, thử dây khác</td></tr>
       <tr><td>"Cổng đang được dùng ở nơi khác"</td><td>Đóng phần mềm khác đang mở cổng</td></tr>
       <tr><td>"Mất kết nối"</td><td>Cắm lại dây</td></tr>
+      <tr><td>Android không nhận dây</td><td>Dùng cáp OTG, cắm lại và cho phép quyền USB</td></tr>
+      <tr><td>Không thấy trạm nào</td><td>Tài khoản chưa được giao trạm, liên hệ người quản trị dlgbox</td></tr>
+      <tr><td>Nút gửi lệnh bị mờ</td><td>Tài khoản chỉ xem</td></tr>
       <tr><td>Mạch không trả lời lệnh</td><td>Kiểm tra loại mạch, dây TX / RX</td></tr>
       <tr><td>Rainlogger chưa vào chế độ nạp</td><td>Tháo nguồn, làm lại thao tác nút</td></tr>
       <tr><td>Datalogger "Chip không trả lời"</td><td>Giữ BOOT + bấm RESET lại, kiểm tra cổng</td></tr>
