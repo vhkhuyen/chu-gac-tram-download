@@ -15,6 +15,10 @@ Repo này chỉ chứa trang tải và các bản phát hành (mục Releases), 
    gh release create vX.Y.Z <các file> --repo vhkhuyen/chu-gac-tram-download --title "Chú Gác Trạm X.Y.Z" --notes-file ghi-chu.md
    ```
 
-Nút tải trên trang luôn trỏ tới bản mới nhất (`releases/latest/download/...`), không cần sửa trang.
+3. Sửa `index.html`: số bản và ngày (dưới nút lớn và 4 dòng tải), mục **Có gì mới** (3 đến 5 dòng cho kỹ thuật viên).
+
+Nút tải luôn trỏ tới bản mới nhất (`releases/latest/download/...`), không phải sửa link. Dòng macOS dùng
+`ChuGacTram-mac-apple.zip`; vẫn đính kèm cả `ChuGacTram-mac-intel.zip` (cùng một app) vì app đã cài tìm tên này để cập nhật.
+`trang.css` là kiểu chữ chung của 3 trang.
 
 Ảnh trong `anh/` chụp từ chế độ dữ liệu mẫu của app (`--dart-define=DEMO=true`), có bản sáng và tối (`-toi`).

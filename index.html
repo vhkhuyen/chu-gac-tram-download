@@ -3,83 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chú Gác Trạm: tải về</title>
+<title>Tải Chú Gác Trạm</title>
 <meta name="description" content="Chú Gác Trạm: theo dõi trạm, xem số liệu, kiểm tra và nạp mạch Rainlogger / Datalogger của WeatherPlus.">
 <link rel="icon" type="image/png" href="icon.png">
-<style>
-  :root {
-    --bg: #F5F5F7; --card: #FFFFFF; --text: #1D1D1F; --muted: #6E6E73; --line: #E5E5EA;
-    --accent: #0A6CFF; --accent-hover: #0052C7; --ok: #30A46C;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1C1C1E; --card: #2C2C2E; --text: #F5F5F7; --muted: #A1A1A6; --line: #3A3A3C;
-      --accent: #0A84FF; --accent-hover: #409CFF; --ok: #3DD68C;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 64px; }
-  a { color: var(--accent); }
-
-  .hero { text-align: center; }
-  .hero > img { width: 80px; height: 80px; }
-  .hero h1 { font-size: 40px; margin: 12px 0 8px; letter-spacing: -.02em; }
-  .hero p { color: var(--muted); font-size: 17px; margin: 0 auto 26px; max-width: 520px; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-    font-weight: 600; font-size: 16px; border-radius: 10px; padding: 13px 30px; }
-  .btn:hover { background: var(--accent-hover); }
-  .btn[aria-disabled="true"] { background: var(--line); color: var(--muted); pointer-events: none; }
-  .meta { color: var(--muted); font-size: 13px; margin-top: 12px; }
-  .meta a[aria-disabled="true"] { color: var(--muted); text-decoration: none; pointer-events: none; }
-
-  section { margin-top: 48px; }
-  section h2 { font-size: 19px; margin: 0 0 12px; }
-  .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; }
-  tr:last-child td { border-bottom: none; }
-  .yes { color: var(--ok); font-weight: 600; }
-  .no { color: var(--muted); }
-
-  .shot { margin: 36px 0 0; }
-  .shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
-  .scroll { overflow-x: auto; }
-
-  details { border-bottom: 1px solid var(--line); padding: 12px 0; }
-  details:first-child { padding-top: 2px; }
-  details:last-child { border-bottom: none; padding-bottom: 2px; }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1; }
-  details[open] summary::after { content: "–"; }
-  details p { color: var(--muted); margin: 8px 0 0; }
-</style>
+<link rel="stylesheet" href="trang.css">
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon.png" alt="">Chú Gác Trạm</a>
+  <nav><a href="huong-dan.html">Hướng dẫn</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+</div></header>
+
 <main>
+  <!-- Mỗi lần ra bản: sửa số bản và ngày (nút lớn + 4 dòng tải), và mục Có gì mới. -->
   <div class="hero">
-    <img src="icon.png" alt="">
-    <h1>Chú Gác Trạm</h1>
+    <h1>Tải Chú Gác Trạm</h1>
     <p>Theo dõi trạm, xem số liệu, kiểm tra và nạp mạch Rainlogger, Datalogger.</p>
     <a class="btn" id="dl-main" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-Setup.exe">Tải cho Windows</a>
-    <div class="meta">
-      Bản khác: <a id="dl-a" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-mac-apple.zip">Mac chip Apple</a> ·
-      <a id="dl-b" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-mac-intel.zip">Mac Intel</a> ·
-      <a id="dl-c" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-linux-amd64.deb">Linux</a> ·
-      <a id="dl-d" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-android.apk">Android</a>
-    </div>
-    <div class="meta">Mở app cần đăng nhập bằng tài khoản dlgbox. <a href="huong-dan.html">Hướng dẫn sử dụng</a> · <a href="chinh-sach-rieng-tu.html">Quyền riêng tư</a></div>
-    <figure class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="anh/data-toi.png"><img src="anh/data.png" alt="Data của một trạm: bảng số liệu và biểu đồ (dữ liệu mẫu)"></picture></figure>
+    <p class="ver">Phiên bản 1.1.1 · 22/12/2026</p>
   </div>
 
-  <section>
-    <h2>App làm được gì</h2>
-    <div class="box">
+  <section class="wrap split">
+    <div><h2>Chọn thiết bị</h2><p>Đăng nhập bằng tài khoản dlgbox.</p></div>
+    <div class="cards">
+      <div class="card">
+        <h3>Máy tính</h3>
+        <p>Đủ tính năng, nối mạch qua dây USB.</p>
+        <ul class="rows">
+          <li><div><b>Windows</b><small>1.1.1 · 22/12/2026</small></div><a class="btn2" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-Setup.exe" aria-label="Tải về cho Windows">Tải về</a></li>
+          <li><div><b>macOS</b><small>1.1.1 · 22/12/2026</small></div><a class="btn2" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-mac-apple.zip" aria-label="Tải về cho macOS">Tải về</a></li>
+          <li><div><b>Linux</b><small>1.1.1 · 22/12/2026</small></div><a class="btn2" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-linux-amd64.deb" aria-label="Tải về cho Linux">Tải về</a></li>
+        </ul>
+      </div>
+      <div class="card mobile">
+        <h3>Điện thoại</h3>
+        <p>Xem trạm và số liệu mọi lúc.</p>
+        <div class="qr"><img src="anh/qr.svg" alt="Mã QR mở trang tải này">Quét để mở trang này trên điện thoại</div>
+        <ul class="rows">
+          <li><div><b>Android</b><small>1.1.1 · 22/12/2026</small></div><a class="btn2" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-android.apk" aria-label="Tải về cho Android">Tải về</a></li>
+          <li><div><b>iPhone, iPad</b><small>Đang chờ App Store duyệt</small></div><span class="btn2 off">Sắp có</span></li>
+        </ul>
+      </div>
+      <div class="card wide">
+        <div><h3>Hướng dẫn sử dụng</h3><p>Cài đặt, nối mạch, kiểm tra và nạp firmware.</p></div>
+        <a class="btn2" href="huong-dan.html">Xem hướng dẫn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band"><div class="wrap split">
+    <div><h2>Có gì mới trong 1.1.1</h2></div>
+    <div>
+      <ul class="news">
+        <li>Điện thoại: vuốt phải để quay lại, giữ đúng chỗ đang xem.</li>
+        <li>Điện thoại: Data 7 và 30 ngày không còn bị che biểu đồ.</li>
+        <li>Android: hộp Chọn cổng chỉ hiện dây USB–UART; cắm, rút dây không làm app mở lại.</li>
+        <li>Máy tính: kéo được khe giữa Terminal và Lệnh nhanh.</li>
+      </ul>
+      <a class="more" href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest">Xem ghi chú đầy đủ</a>
+    </div>
+  </div></section>
+
+  <section class="wrap split">
+    <div><h2>App làm được gì</h2></div>
+    <div style="min-width:0">
       <div class="scroll"><table>
         <tr><th>Việc</th><th>Máy tính</th><th>Android</th><th>iPhone</th></tr>
         <tr><td>Trạm: danh sách, bản đồ, tình trạng, cảnh báo mất kết nối</td><td class="yes">có</td><td class="yes">có</td><td class="yes">có</td></tr>
@@ -90,16 +77,15 @@
         <tr><td>Nạp Datalogger qua dây</td><td class="yes">có</td><td class="yes">có</td><td class="no">không</td></tr>
         <tr><td>Nạp Rainlogger qua dây</td><td class="yes">Windows</td><td class="no">không</td><td class="no">không</td></tr>
       </table></div>
+      <p class="note">Gửi lệnh, sửa cấu hình và nâng firmware cần tài khoản có quyền; tài khoản chỉ xem thì xem được trạm được giao.</p>
     </div>
-    <div class="meta">Máy tính: Windows, Mac, Linux. Gửi lệnh, sửa cấu hình và nâng firmware cần tài khoản có quyền; tài khoản chỉ xem thì xem được trạm được giao.</div>
   </section>
 
-  <section>
-    <h2>Câu hỏi thường gặp</h2>
-    <div class="box">
+  <section class="band" id="hoi-dap"><div class="wrap split">
+    <div><h2>Hỏi đáp</h2></div>
+    <div class="faq">
       <details><summary>Đăng nhập bằng tài khoản nào?</summary><p>Tài khoản dlgbox, cùng tài khoản trang dlgbox.tramthoitiet.vn.</p></details>
       <details><summary>Windows báo "Windows protected your PC"?</summary><p>Bấm More info → Run anyway.</p></details>
-      <details><summary>Mac của tôi là chip Apple hay Intel?</summary><p>Bấm logo Apple → About This Mac. Dòng Chip ghi "Apple M…" là chip Apple; dòng Processor ghi "Intel" là Intel.</p></details>
       <details><summary>Mac nạp được Rainlogger không?</summary><p>Chưa. Phần mềm nạp của SIMCom chỉ chạy trên Windows.</p></details>
       <details><summary>Bản Linux dùng thế nào?</summary><p>Cần Linux 64-bit (x86_64). Chạy trên Ubuntu 22.04 trở lên, Debian 12 (và các bản dựa trên chúng như Linux Mint, Pop!_OS): tải bộ cài <code>.deb</code>, bấm đúp hoặc chạy <code>sudo apt install ./ChuGacTram-linux-amd64.deb</code>; app có trong menu ứng dụng, cắm dây USB–UART là dùng được.</p></details>
       <details><summary>iPhone, iPad dùng được không?</summary><p>Bản iPhone / iPad đang chờ App Store duyệt, sẽ có link ở đây khi phát hành. Cần iOS 15 trở lên.</p></details>
@@ -107,55 +93,36 @@
       <details><summary>Cắm dây mà app không thấy cổng?</summary><p>Cài driver CH340, hoặc thử dây khác (dây chỉ sạc không có dữ liệu).</p></details>
       <details><summary>Cập nhật bản mới thế nào?</summary><p>Máy tính: app báo "Có bản mới" ở thanh bên, bấm Tải bản mới rồi cài đè. Android: mở lại trang này, tải và cài đè.</p></details>
     </div>
-  </section>
+  </div></section>
 </main>
+
+<footer><div class="wrap">
+  <span>WeatherPlus</span>
+  <a href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest">Ghi chú phát hành</a>
+  <a href="chinh-sach-rieng-tu.html">Quyền riêng tư</a>
+</div></footer>
 <script>
-// Nút chính theo máy đang dùng; link nhỏ là các bản còn lại.
-// Mac: trình duyệt luôn báo "Intel" nên đoán chip qua tên card đồ hoạ (Chrome: "Apple M1",
-// "Intel Iris"…); Safari giấu tên (chỉ "Apple GPU") thì mặc định chip Apple.
-// Hỏi GitHub xem bản mới nhất có đủ file chưa. Lỗi mạng: link "latest/download" cố định vẫn tải được.
+// Nút lớn theo máy đang mở. Tắt JavaScript thì vẫn còn đủ các dòng tải bên dưới.
+// Mac: một file chạy cả chip Apple lẫn Intel (hai tên file trên bản phát hành là cùng một app).
 const BASE = "https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest/download/";
-const WIN = { label: "Tải cho Windows", short: "Windows", file: "ChuGacTram-Setup.exe" };
-const APPLE = { label: "Tải cho Mac chip Apple", short: "Mac chip Apple", file: "ChuGacTram-mac-apple.zip" };
-const INTEL = { label: "Tải cho Mac Intel", short: "Mac Intel", file: "ChuGacTram-mac-intel.zip" };
-const LINUX = { label: "Tải cho Linux", short: "Linux", file: "ChuGacTram-linux-amd64.deb" };
-const ANDROID = { label: "Tải cho Android", short: "Android", file: "ChuGacTram-android.apk" };
-
-function macIsIntel() {
-  try {
-    const gl = document.createElement("canvas").getContext("webgl");
-    const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
-    const gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
-    return /Intel|AMD|Radeon|NVIDIA/i.test(gpu) && !/Apple M/i.test(gpu);
-  } catch (e) { return false; }
+const ua = navigator.userAgent, plat = navigator.platform || "";
+const isAndroid = /Android/i.test(ua);
+// iPad tự nhận là Mac nhưng có màn cảm ứng.
+const isIos = /iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1);
+const btn = document.getElementById("dl-main");
+if (isIos) {
+  btn.textContent = "Bản iPhone, iPad sắp có";
+  btn.classList.add("off");
+  btn.removeAttribute("href");
+} else {
+  const [ten, file] = isAndroid ? ["Android", "ChuGacTram-android.apk"]
+    : /Mac/i.test(plat) ? ["macOS", "ChuGacTram-mac-apple.zip"]
+    : /Linux/i.test(plat) ? ["Linux", "ChuGacTram-linux-amd64.deb"]
+    : ["Windows", "ChuGacTram-Setup.exe"];
+  btn.textContent = "Tải cho " + ten;
+  btn.href = BASE + file;
 }
-
-const isAndroid = /Android/i.test(navigator.userAgent);
-const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
-const isLinux = /Linux/i.test(navigator.platform || navigator.userAgent) && !isAndroid;
-const order = isAndroid ? [ANDROID, WIN, APPLE, INTEL, LINUX]
-  : isLinux ? [LINUX, WIN, APPLE, INTEL, ANDROID]
-  : !isMac ? [WIN, APPLE, INTEL, LINUX, ANDROID]
-  : macIsIntel() ? [INTEL, APPLE, WIN, LINUX, ANDROID] : [APPLE, INTEL, WIN, LINUX, ANDROID];
-const links = [["dl-main", "label"], ["dl-a", "short"], ["dl-b", "short"], ["dl-c", "short"], ["dl-d", "short"]].map(([id, key], i) => {
-  const el = document.getElementById(id);
-  el.href = BASE + order[i].file; el.textContent = order[i][key];
-  return [el, order[i]];
-});
-
-(async () => {
-  try {
-    const r = await fetch("https://api.github.com/repos/vhkhuyen/chu-gac-tram-download/releases/latest");
-    if (!r.ok) return;
-    const rel = await r.json();
-    for (const [el, item] of links) {
-      if (!rel.assets.some((a) => a.name === item.file)) {
-        el.textContent = `${item.short} sắp có`;
-        el.setAttribute("aria-disabled", "true");
-      }
-    }
-  } catch (e) { /* giữ nội dung tĩnh */ }
-})();
+if (isAndroid || isIos) document.body.classList.add("phone");
 </script>
 </body>
 </html>

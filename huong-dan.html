@@ -5,60 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chú Gác Trạm: hướng dẫn sử dụng</title>
 <link rel="icon" type="image/png" href="icon.png">
-<style>
-  :root {
-    --bg: #F5F5F7; --card: #FFFFFF; --text: #1D1D1F; --muted: #6E6E73; --line: #E5E5EA;
-    --accent: #0A6CFF; --accent-soft: #E6F0FF;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1C1C1E; --card: #2C2C2E; --text: #F5F5F7; --muted: #A1A1A6; --line: #3A3A3C;
-      --accent: #0A84FF; --accent-soft: rgba(10,132,255,.24);
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
-  .back { color: var(--accent); text-decoration: none; font-size: 14px; }
-  header { display: flex; align-items: center; gap: 14px; margin: 16px 0 24px; }
-  header img { width: 48px; height: 48px; }
-  h1 { font-size: 26px; margin: 0; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-  nav a { background: var(--accent-soft); color: var(--accent); text-decoration: none; font-size: 13px;
-    font-weight: 600; border-radius: 10px; padding: 4px 12px; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px;
-    margin-top: 16px; scroll-margin-top: 16px; }
-  h2 { font-size: 19px; margin: 0 0 10px; }
-  h3 { font-size: 15px; margin: 16px 0 6px; }
-  ol, ul { padding-left: 22px; margin: 0; }
-  li { margin: 5px 0; }
-  p { margin: 8px 0; }
-  .muted { color: var(--muted); font-size: 14px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
-  tr:last-child td { border-bottom: none; }
-  figure { margin: 14px 0 4px; }
-  figure img { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; }
-  li a { color: var(--accent); }
-  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 4px; }
-  .phones img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; }
-  figure.small img { max-width: 320px; margin: 0 auto; }
-  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; text-align: center; }
-  code { background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
-</style>
+<link rel="stylesheet" href="trang.css">
 </head>
 <body>
-<main>
-  <a class="back" href="./">← Trang tải</a>
-  <header>
-    <img src="icon.png" alt="">
-    <h1>Hướng dẫn sử dụng</h1>
-  </header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon.png" alt="">Chú Gác Trạm</a>
+  <nav><a href="huong-dan.html" aria-current="page">Hướng dẫn</a><a href="./#hoi-dap">Hỏi đáp</a></nav>
+</div></header>
 
+<div class="wrap doc guide">
+  <details class="toc" open>
+    <summary>Mục lục</summary>
   <nav>
     <a href="#cai-dat">Cài đặt</a>
     <a href="#tram">Trạm</a>
@@ -72,7 +29,9 @@
     <a href="#nap-rlg">Nạp Rainlogger</a>
     <a href="#loi">Lỗi thường gặp</a>
   </nav>
-
+  </details>
+  <main>
+  <h1>Hướng dẫn sử dụng</h1>
   <section id="cai-dat">
     <h2>Cài đặt</h2>
     <h3>Windows</h3>
@@ -83,7 +42,7 @@
     </ol>
     <h3>macOS</h3>
     <ol>
-      <li>Tải đúng bản theo chip (logo Apple → About This Mac): <b>chip Apple</b> hoặc <b>Intel</b>.</li>
+      <li>Tải bản <b>macOS</b>, chạy được cả chip Apple và Intel.</li>
       <li>Giải nén, kéo <code>ChuGacTram.app</code> vào Applications.</li>
       <li>Bấm đúp để mở. Lần đầu Mac hỏi app tải từ Internet: bấm <b>Open</b>.</li>
     </ol>
@@ -100,7 +59,7 @@
     </ol>
     <h3>Đăng nhập</h3>
     <p>Dùng tài khoản <b>dlgbox</b> do WeatherPlus cấp. Tài khoản chỉ xem không gửi được lệnh xuống trạm.</p>
-    <figure class="small"><picture><source media="(prefers-color-scheme: dark)" srcset="anh/dang-nhap-toi.png"><img src="anh/dang-nhap.png" alt="Màn hình đăng nhập"></picture></figure>
+    <figure class="small"><picture><source media="(prefers-color-scheme: dark)" srcset="anh/dang-nhap-toi.png"><img loading="lazy" src="anh/dang-nhap.png" width="960" height="1120" alt="Màn hình đăng nhập"></picture></figure>
   </section>
 
   <section id="tram">
@@ -110,8 +69,8 @@
       <li>Hai nút ở góc phải đổi giữa <b>danh sách</b> và <b>bản đồ</b>.</li>
       <li>Bấm <b>Data</b>, <b>Cổng</b> hoặc <b>Thông tin khác</b> để mở trạm. Trên điện thoại vuốt từ trái sang để quay lại.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/tram-toi.png"><img src="anh/tram.png" alt="Danh sách trạm (dữ liệu mẫu)"></picture></figure>
-    <div class="phones"><img src="anh/dt-tram.png" alt="Danh sách trạm trên điện thoại"><img src="anh/dt-data.png" alt="Data trên điện thoại"><img src="anh/dt-mqtt.png" alt="MQTT trên điện thoại"></div>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/tram-toi.png"><img loading="lazy" src="anh/tram.png" width="1920" height="1200" alt="Danh sách trạm (dữ liệu mẫu)"></picture></figure>
+    <div class="phones"><img loading="lazy" src="anh/dt-tram.png" width="506" height="1100" alt="Danh sách trạm trên điện thoại"><img loading="lazy" src="anh/dt-data.png" width="506" height="1100" alt="Data trên điện thoại"><img loading="lazy" src="anh/dt-mqtt.png" width="506" height="1100" alt="MQTT trên điện thoại"></div>
     <p class="muted">Trên điện thoại, các mục nằm ở thanh dưới. Ảnh trong trang dùng dữ liệu mẫu.</p>
   </section>
 
@@ -121,7 +80,7 @@
       <li>Chọn <b>Ngày</b>, <b>7 ngày</b> hoặc <b>30 ngày</b>.</li>
       <li>Chọn cổng cần xem ở ô chọn cổng; bảng và biểu đồ đổi theo.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/data-toi.png"><img src="anh/data.png" alt="Bảng và biểu đồ số liệu trong ngày"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/data-toi.png"><img loading="lazy" src="anh/data.png" width="1920" height="1200" alt="Bảng và biểu đồ số liệu trong ngày"></picture></figure>
   </section>
 
   <section id="cong">
@@ -131,7 +90,7 @@
       <li>Bấm <b>Lưu Cổng</b>. Bấm <b>Hoàn tác</b> để bỏ thay đổi.</li>
     </ol>
     <p>Cần tài khoản có quyền. Nâng firmware từ xa nằm ở <b>Thông tin khác</b>.</p>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/cong-toi.png"><img src="anh/cong.png" alt="Cấu hình các cổng đo"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/cong-toi.png"><img loading="lazy" src="anh/cong.png" width="1920" height="1200" alt="Cấu hình các cổng đo"></picture></figure>
   </section>
 
   <section id="mqtt">
@@ -141,7 +100,7 @@
       <li>Chọn ID mạch để xem bản tin mạch gửi lên.</li>
       <li>Tab <b>Lệnh</b>: gửi lệnh và xem phản hồi. Tab <b>Firmware</b>: nâng firmware từ xa.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/mqtt-toi.png"><img src="anh/mqtt.png" alt="Bản tin MQTT của một mạch"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/mqtt-toi.png"><img loading="lazy" src="anh/mqtt.png" width="1920" height="1200" alt="Bản tin MQTT của một mạch"></picture></figure>
   </section>
 
   <section id="mach">
@@ -160,7 +119,7 @@
       <li>Gõ lệnh ở ô dưới, hoặc bấm ở cột <b>Lệnh nhanh</b>. Trên máy tính, kéo khe giữa để đổi bề rộng cột.</li>
     </ol>
     <p>Máy tính tự lưu log trong <code>ChuGacTram/logs</code> ở thư mục người dùng.</p>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/terminal-toi.png"><img src="anh/terminal.png" alt="Trang Terminal và cột Lệnh nhanh"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/terminal-toi.png"><img loading="lazy" src="anh/terminal.png" width="1920" height="1200" alt="Trang Terminal và cột Lệnh nhanh"></picture></figure>
   </section>
 
   <section id="kiem-tra">
@@ -169,7 +128,7 @@
       <li>Kết nối mạch, mở <b>Mạch → Kiểm tra mạch</b>, bấm <b>Kiểm tra</b>.</li>
       <li>Chờ app đọc log. Có lỗi thì app chỉ ra bước hỏng và việc cần làm.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/kiem-tra-toi.png"><img src="anh/kiem-tra.png" alt="Kết quả kiểm tra: mạch hoạt động tốt"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/kiem-tra-toi.png"><img loading="lazy" src="anh/kiem-tra.png" width="1920" height="1200" alt="Kết quả kiểm tra: mạch hoạt động tốt"></picture></figure>
   </section>
 
   <section id="nap-dtlg">
@@ -180,7 +139,7 @@
       <li>Trên mạch: <b>giữ BOOT, bấm RESET, nhả BOOT</b>. Bấm <b>Nạp</b>. Đang nạp đừng rút dây.</li>
       <li>Nạp xong: bấm <b>RESET</b> một lần, không giữ BOOT, chờ app báo kết quả.</li>
     </ol>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/nap-datalogger-toi.png"><img src="anh/nap-datalogger.png" alt="Trang nạp firmware Datalogger"></picture></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/nap-datalogger-toi.png"><img loading="lazy" src="anh/nap-datalogger.png" width="1920" height="1200" alt="Trang nạp firmware Datalogger"></picture></figure>
   </section>
 
   <section id="nap-rlg">
@@ -200,7 +159,7 @@
 
   <section id="loi">
     <h2>Lỗi thường gặp</h2>
-    <table>
+    <div class="scroll"><table>
       <tr><th>Hiện tượng</th><th>Xử lý</th></tr>
       <tr><td>Không thấy cổng</td><td>Cài driver CH340, thử dây khác</td></tr>
       <tr><td>"Cổng đang được dùng ở nơi khác"</td><td>Đóng phần mềm khác đang mở cổng</td></tr>
@@ -211,8 +170,32 @@
       <tr><td>Mạch không trả lời lệnh</td><td>Kiểm tra loại mạch, dây TX / RX</td></tr>
       <tr><td>Rainlogger chưa vào chế độ nạp</td><td>Tháo nguồn, làm lại thao tác nút</td></tr>
       <tr><td>Datalogger "Chip không trả lời"</td><td>Giữ BOOT + bấm RESET lại, kiểm tra cổng</td></tr>
-    </table>
+    </table></div>
   </section>
-</main>
+  </main>
+</div>
+
+<footer><div class="wrap">
+  <span>WeatherPlus</span>
+  <a href="https://github.com/vhkhuyen/chu-gac-tram-download/releases/latest">Ghi chú phát hành</a>
+  <a href="chinh-sach-rieng-tu.html">Quyền riêng tư</a>
+</div></footer>
+<script>
+// Mục lục: máy tính luôn mở; điện thoại thu lại, bấm để mở, chọn mục xong thì đóng.
+const toc = document.querySelector(".toc"), narrow = matchMedia("(max-width: 860px)");
+const fit = () => { toc.open = !narrow.matches; };
+fit(); narrow.addEventListener("change", fit);
+const links = [...toc.querySelectorAll("a")];
+links.forEach((a) => a.addEventListener("click", () => { if (narrow.matches) toc.open = false; }));
+// Tô mục đang đọc.
+const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+const mark = () => {
+  const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let i = end ? secs.length - 1 : secs.findLastIndex((s) => s.getBoundingClientRect().top < 100);
+  if (i < 0) i = 0;
+  links.forEach((a, k) => k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+};
+addEventListener("scroll", mark, { passive: true }); mark();
+</script>
 </body>
 </html>
