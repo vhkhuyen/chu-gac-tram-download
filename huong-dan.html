@@ -58,7 +58,8 @@
       <li>Mở file vừa tải, cho phép cài từ nguồn này khi điện thoại hỏi.</li>
     </ol>
     <h3>Đăng nhập</h3>
-    <p>Dùng tài khoản <b>dlgbox</b> do WeatherPlus cấp. Tài khoản chỉ xem không gửi được lệnh xuống trạm.</p>
+    <p>Dùng tài khoản <b>dlgbox</b> do WeatherPlus cấp. Tài khoản chỉ xem không gửi được lệnh xuống trạm. Chọn <b>Lưu đăng nhập</b> để lần sau vào thẳng.</p>
+    <p>Chỉ cần kiểm tra hoặc nạp mạch thì bấm <b>Chỉ dùng với mạch</b>, không cần tài khoản (iPhone không có).</p>
     <figure class="small"><picture><source media="(prefers-color-scheme: dark)" srcset="anh/dang-nhap-toi.png"><img loading="lazy" src="anh/dang-nhap.png" width="960" height="1120" alt="Màn hình đăng nhập"></picture></figure>
   </section>
 
@@ -67,7 +68,7 @@
     <ol>
       <li>Tìm theo ID, tên trạm hoặc khu vực; lọc <b>Cần xem</b>, <b>Vượt ngưỡng</b>, <b>Ngừng lâu</b>.</li>
       <li>Hai nút ở góc phải đổi giữa <b>danh sách</b> và <b>bản đồ</b>.</li>
-      <li>Bấm <b>Data</b>, <b>Cổng</b> hoặc <b>Thông tin khác</b> để mở trạm. Trên điện thoại vuốt từ trái sang để quay lại.</li>
+      <li>Bấm <b>Data</b>, <b>Cấu hình cổng</b> hoặc <b>Thông tin chung</b> để mở trạm. Trên điện thoại vuốt từ trái sang để quay lại.</li>
     </ol>
     <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/tram-toi.png"><img loading="lazy" src="anh/tram.png" width="1920" height="1200" alt="Danh sách trạm (dữ liệu mẫu)"></picture></figure>
     <div class="phones"><img loading="lazy" src="anh/dt-tram.png" width="506" height="1100" alt="Danh sách trạm trên điện thoại"><img loading="lazy" src="anh/dt-data.png" width="506" height="1100" alt="Data trên điện thoại"><img loading="lazy" src="anh/dt-mqtt.png" width="506" height="1100" alt="MQTT trên điện thoại"></div>
@@ -89,7 +90,7 @@
       <li>Sửa tên cổng, đơn vị, ngưỡng cảnh báo, giới hạn.</li>
       <li>Bấm <b>Lưu Cổng</b>. Bấm <b>Hoàn tác</b> để bỏ thay đổi.</li>
     </ol>
-    <p>Cần tài khoản có quyền. Nâng firmware từ xa nằm ở <b>Thông tin khác</b>.</p>
+    <p>Cần tài khoản có quyền. Nâng firmware từ xa nằm ở <b>Thông tin chung</b>.</p>
     <figure><picture><source media="(prefers-color-scheme: dark)" srcset="anh/cong-toi.png"><img loading="lazy" src="anh/cong.png" width="1920" height="1200" alt="Cấu hình các cổng đo"></picture></figure>
   </section>
 
@@ -144,16 +145,19 @@
 
   <section id="nap-rlg">
     <h2>Nạp Rainlogger <span class="muted">(chỉ Windows)</span></h2>
+    <p>Nạp thẳng qua cổng <b>micro USB</b> trên mạch. Cần: dây micro USB loại truyền dữ liệu (dây chỉ sạc không dùng được) và nguồn pin.</p>
     <ol>
       <li>Mở <b>Mạch → Nạp firmware</b>, chọn <b>Rainlogger</b> và loại mạch đúng chữ in trên module.</li>
-      <li>Chọn <b>Mạch mới</b> hoặc <b>Cập nhật</b>; tải bản từ máy chủ hoặc chọn file gói <code>.zip</code>. Bấm <b>Nạp</b>.</li>
-      <li>Đưa module vào chế độ nạp:
+      <li>Chọn <b>Mạch mới</b> hoặc <b>Cập nhật</b>. Số bản mới nhất đã điền sẵn, bấm <b>Tải</b>; muốn bản khác thì mở <b>Danh sách firmware</b>, hoặc chọn file gói <code>.zip</code>.</li>
+      <li>Cắm dây micro USB từ máy tính vào mạch, rồi cấp nguồn pin. Có dây USB–UART (CH340) thì cắm thêm vào cổng debug để app tự kiểm phiên bản sau khi nạp.</li>
+      <li>Bấm <b>Nạp</b>, rồi đưa module vào chế độ nạp:
         <ul>
           <li><b>A7677S:</b> giữ PWRKEY1 khoảng 3 giây cho module tắt → giữ BOOT1 → bấm PWRKEY1 khoảng 1 giây → giữ BOOT1 tới khi app báo «Đang nạp» rồi mới thả.</li>
           <li><b>A7672S:</b> giữ BOOT1 + RESET tới khi LED3 sáng; app nhận cổng thì thả ra.</li>
         </ul>
       </li>
-      <li>Chờ app báo kết quả. Chưa xong thì làm lại.</li>
+      <li>App tự nhận cổng nạp, không phải chọn cổng. Đang nạp đừng rút dây, đừng tắt nguồn.</li>
+      <li>Chờ app báo kết quả. App báo sai trạng thái (hiện 3 cổng thay vì 1): tháo nguồn pin, làm lại thao tác nút.</li>
     </ol>
   </section>
 
